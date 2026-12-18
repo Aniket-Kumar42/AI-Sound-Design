@@ -1,0 +1,25 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Generated audio outputs
+outputs/*.mp3
+outputs/*.wav
+
+# OS & editor files
+.DS_Store
+tempCodeRunnerFile.py
+.vscode/
+.idea/

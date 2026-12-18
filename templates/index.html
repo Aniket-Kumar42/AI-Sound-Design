@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HearMe - AI Sound Design Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background" id="bg" data-images='{{ background_images | tojson }}'></div>
+    <div class="overlay"></div>
+
+    <div class="centered-chat">
+        <div class="chat-window">
+            <header class="chat-header">
+                <div class="header-top">
+                    <div class="status">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Online</span>
+                    </div>
+
+                    <div class="mode-switch">
+                        <button type="button" class="mode-btn active" data-mode="sound">🎵 Sound Effects</button>
+                        <button type="button" class="mode-btn" data-mode="voice">🗣️ Text to Voice</button>
+                    </div>
+
+                    <div class="header-actions">
+                        <button type="button" class="ghost-btn" id="outputsToggle" title="View saved outputs">📁 Outputs</button>
+                        <button type="button" class="theme-toggle" id="themeToggle" title="Toggle theme">🌓</button>
+                    </div>
+                </div>
+
+                <div class="header-content">
+                    <h1>
+                        <span>🎧</span>
+                        <span>HearMe</span>
+                    </h1>
+                    <div class="subtitle">AI Sound Effects &amp; Voice Design Assistant</div>
+                </div>
+            </header>
+
+            <section class="voice-options" id="voiceOptions">
+                <label for="voiceDescription">Voice Description</label>
+                <input type="text" id="voiceDescription" placeholder="Describe the voice style (e.g., warm narrator, calm tone)..." />
+
+                <div class="voice-grid">
+                    <div>
+                        <label for="guidanceScale">Guidance Scale <span id="guidanceValue">5</span></label>
+                        <input type="range" id="guidanceScale" min="0" max="100" step="1" value="5" />
+                    </div>
+                    <div>
+                        <label for="loudness">Loudness <span id="loudnessValue">0.5</span></label>
+                        <input type="range" id="loudness" min="-1" max="1" step="0.1" value="0.5" />
+                    </div>
+                    <div>
+                        <label for="quality">Quality <span id="qualityValue">0.9</span></label>
+                        <input type="range" id="quality" min="-1" max="1" step="0.1" value="0.9" />
+                    </div>
+                </div>
+            </section>
+
+            <section class="outputs-drawer" id="outputsDrawer">
+                <div class="outputs-header">
+                    <span>Saved Outputs (outputs/)</span>
+                </div>
+                <div class="outputs-list" id="outputsList"></div>
+            </section>
+
+            <main class="chat-body" id="chatBody">
+                <div class="bubble bot">Hello! I'm your AI Sound Design Assistant. Describe a sound effect or switch to Text to Voice.</div>
+            </main>
+
+            <form class="chat-footer" id="audioForm" autocomplete="off">
+                <input
+                    class="input-box"
+                    id="prompt"
+                    name="prompt"
+                    type="text"
+                    placeholder="Describe the sound effect to generate..."
+                    required
+                />
+                <button type="button" class="icon-btn" id="recordButton" title="Start Voice Input"><span>🎤</span></button>
+                <button type="submit" class="icon-btn" id="sendButton" title="Send"><span>➤</span></button>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
